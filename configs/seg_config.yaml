@@ -1,0 +1,36 @@
+seed: 42
+device: auto
+
+# dataset: "BUSI"
+# data_path: "/11_data/xzx/LNC/data/BUSI/Dataset_BUSI_with_GT"
+# save_path: "results/seg/BUSI"
+
+dataset: "BUSBRA"
+data_path: "/11_data/xzx/LNC/data/BUSBRA"
+save_path: "results/seg/BUSBRA"
+
+img_size: [256, 256]
+
+batch_size: 8
+
+# model_name: "csnet"
+# loss_name: "DiceBCELoss"
+
+model_name: "CSNet_ResNet"
+loss_name: "DiceBCELoss"
+
+# model_name: "utanet"
+# loss_name: "UTALoss"
+
+# model_name: "UNet_ResNet"
+# loss_name: "DiceBCELoss"
+
+model_params:
+  in_channels: 1
+  out_channels: 1
+
+train_prop: 0.8
+val_prop: 0.1
+epochs: 300
+lr: 0.0001
+patience: 40

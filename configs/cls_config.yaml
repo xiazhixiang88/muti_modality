@@ -1,0 +1,63 @@
+
+seed: 2026
+
+test_size: 0.25
+kfold: 5
+batch_size: 1 # 固定
+
+clinical_path: /11_data/xzx/LNC/data/clinical_factors.xlsx
+
+feature_path: /11_data/xzx/LNC/data/conch_features/h5_files
+
+us_path: /11_data/xzx/LNC/data/us_data/original_us/all/ROIs
+
+output_root: /11_data/xzx/LNC/results/cls
+
+mode: [
+  # clin,
+  # us,
+  wsi,
+]
+
+aux_weight: 0.3
+
+# clin
+# lr: 0.00005
+
+# # others
+lr: 0.00001
+
+reg: 0.00001
+epochs: 250
+patience: 40
+
+clam_args:
+  gate: True
+  size_arg: small
+  dropout: 0.2
+  k_sample: 8
+  n_classes: 2
+  subtyping: False
+  embed_dim: 512
+
+clin_args:
+  input_dim: 6
+  output_dim: 8
+  n_classes: 2
+
+us_args:
+  pretrained: True
+  in_channels: 1
+  input_dim: 512
+  output_dim: 512
+  n_classes: 2
+
+LaterFusion_args:
+  dropout: 0.3
+  embed_dim_wsi: 1
+  embed_dim_clin: 16
+  embed_dim_us: 16
+  wsi_input_dim: 512
+  clin_input_dim: 8
+  us_input_dim: 512
+  n_classes: 2

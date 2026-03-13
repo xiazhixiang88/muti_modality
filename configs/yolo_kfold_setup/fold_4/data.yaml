@@ -1,0 +1,7 @@
+names:
+- tumor
+nc: 1
+path: /11_data/xzx/LNC/configs/yolo_kfold_setup/fold_4
+test: test.txt
+train: train.txt
+val: val.txt

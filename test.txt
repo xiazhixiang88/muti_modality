@@ -1,0 +1,64 @@
+项目种数据名字已经映射为case_id而非slide_id，具体见/11_data/xzx/LNC/data_preprocess/labels.csv
+
+切块及掩码（筛背景）：
+python create_patches_fp.py \
+  --source /11_data/xzx/LNC/data/origin_slide \
+  --save_dir /11_data/xzx/LNC/data/CLAM_process/level1 \
+  --patch_level 1 \
+  --patch_size 256 \
+  --seg \
+  --patch \
+  --stitch 
+
+python extract_features_fp.py \
+--data_h5_dir /11_data/xzx/LNC/data/CLAM_process/level1 \
+--data_slide_dir /11_data/xzx/LNC/data/origin_slide \
+--slide_ext ".tiff" \
+--csv_path /11_data/xzx/LNC/data/CLAM_process/level1/process_list_autogen.csv \
+--feat_dir /11_data/xzx/LNC/data/resnet50_features \
+--model_name resnet50_trunc
+
+python extract_features_fp.py \
+--data_h5_dir /11_data/xzx/LNC/data/CLAM_process \
+--data_slide_dir /11_data/xzx/LNC/data/origin_slide \
+--slide_ext ".tiff" \
+--csv_path /11_data/xzx/LNC/data/CLAM_process/process_list_autogen.csv \
+--feat_dir /11_data/xzx/LNC/data/conch_features \
+--model_name conch_v1
+
+测试CLAM模型：
+python ./create_splits_seq.py --seed 42 --k 5 --task task_1_tumor_vs_normal --val_frac 0.2 --test_frac 0.2
+
+python main.py \
+  --data_root_dir /11_data/xzx/LNC/data/resnet50_features \
+  --task task_1_tumor_vs_normal \
+  --model_type clam_sb \
+  --k 5 \
+  --max_epochs 200 \
+  --lr 1e-4 \
+  --reg 1e-5 \
+  --label_frac 1.0 \
+  --results_dir /11_data/xzx/LNC/results/CLAM_SB \
+  --drop_out 0.2 \
+  --early_stopping \
+  --seed 42 \
+  --embed_dim 1024 \
+  --bag_loss ce \
+  --weighted_sample
+
+
+当前环境存在问题，需要
+export MKL_THREADING_LAYER=GNU
+export OMP_NUM_THREADS=1
+python ./wsi_feature_clustering.py
+才能成功实现我的代码框架的聚类
+
+ABMILX模型：
+将CLAM分割、过滤、保存的前景patch保存为lmdb格式
+python CLAM/save_patches.py   --data_h5_dir /11_data/xzx/LNC/data/CLAM_process --data_slide_dir /11_data/xzx/LNC/data/origin_slide --csv_path /11_data/xzx/LNC/data/labelsE2E.csv --patch_dir /11_data/xzx/LNC/data/LMDB --batch_size 1024 --slide_ext .tiff --save_lmdb --img_size 256 --lmdb_name my_dataset_256_level1 --workers 6
+
+python CLAM/save_patches.py --data_h5_dir /11_data/xzx/LNC/data/CLAM_process --data_slide_dir /11_data/xzx/LNC/data/origin_slide --csv_path /11_data/xzx/LNC/data/labelsE2E.csv --patch_dir /11_data/xzx/LNC/data/LMDB --batch_size 1024 --slide_ext .tiff --save_lmdb --img_size 256 --lmdb_name my_dataset_256_level0 --workers 6
+
+
+
+后续补充切片：Q2209412.tif 504-2+1=503

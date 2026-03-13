@@ -1,0 +1,9 @@
+path: /11_data/xzx/LNC/data/us_data/original_us/all_heibai
+# path: /11_data/xzx/LNC/data/BUSBRA/YOLO
+
+train: images/train
+val: images/val
+test: images/test 
+
+nc: 1 
+names: ['tumor']

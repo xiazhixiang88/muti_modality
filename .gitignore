@@ -1,0 +1,10 @@
+data/
+data_preprocess/
+results/
+TransUNet_waiting_to_test/
+code/
+CLAM/
+CONCH/
+
+yolo11m.pt
+yolo26n.pt
